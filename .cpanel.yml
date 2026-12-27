@@ -1,5 +1,5 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home3/nembocon/repositories/NC-Web-New
+    - export DEPLOYPATH=/home3/nembocon/staging.nemboconsult.co.ke
     - /bin/cp -R * $DEPLOYPATH
