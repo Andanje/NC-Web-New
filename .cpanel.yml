@@ -1,7 +1,4 @@
----
 deployment:
   tasks:
     - export DEPLOYPATH=/home3/nembocon/public_html/
-    - /bin/mkdir -p "$DEPLOYPATH"
-    - /bin/cp -R about.html contact.html index.html insights.html newsletter.html policies.html portfolio.html portfolio.211ada.html portfolio.626346.html portfolio.b31920.html portfolio.f055bb.html "$DEPLOYPATH"
-    - /bin/cp -R fonts images insights js portfolio "$DEPLOYPATH"
+    - /bin/cp -R * $DEPLOYPATH
