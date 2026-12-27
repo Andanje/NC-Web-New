@@ -1,0 +1,755 @@
+#header {
+  position: relative;
+  z-index: 1000;
+}
+
+#main {
+  z-index: 1;
+}
+
+#footer {
+  z-index: 0;
+  min-height: auto !important;
+  position: relative !important;
+  bottom: auto !important;
+  gap: 2rem;
+}
+
+html[data-theme="light"] #header img[alt="Nembo Consult logo"],
+html[data-theme="light"] #footer img[alt="Nembo Consult logo"] {
+  filter: invert(1);
+}
+
+#header [data-react-aria-top-layer] {
+  position: fixed !important;
+  width: min(19rem, calc(100vw - 2rem));
+  align-items: stretch;
+  overflow: visible;
+  z-index: 2000 !important;
+}
+
+#header [data-react-aria-top-layer].is-open {
+  max-height: calc(100vh - 2rem);
+}
+
+#header .nembo-menu {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .25rem 1rem 1rem;
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+}
+
+#header #homepage-menu {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  width: 100%;
+  padding: .25rem 1rem 1rem;
+}
+
+#header #homepage-menu a,
+#header #homepage-menu button {
+  width: 100%;
+  padding: .65rem .75rem;
+  box-sizing: border-box;
+}
+
+#header #homepage-menu .nembo-menu-contact {
+  margin-top: .45rem;
+  justify-content: center;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  text-align: center;
+}
+
+#header .nembo-menu[hidden] {
+  display: none;
+}
+
+#header .nembo-menu a,
+#header .nembo-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 0;
+  border-radius: .375rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+#header .nembo-menu a:hover,
+#header .nembo-menu button:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  transform: translateX(.2rem);
+}
+
+#header .nembo-menu a[aria-current="page"] {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-weight: 600;
+}
+
+#header .nembo-menu a.nembo-menu-contact {
+  margin-top: .45rem;
+  justify-content: center;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  text-align: center;
+}
+
+#header .nembo-menu a.nembo-menu-contact:hover {
+  background: color-mix(in srgb, var(--text) 85%, var(--bg));
+  transform: translateY(-2px);
+}
+
+#header .nembo-menu a.nembo-menu-contact:active {
+  transform: translateY(0) scale(.98);
+}
+
+#footer > div > div:first-child {
+  row-gap: 2rem !important;
+}
+
+#footer > div > div:first-child > div:first-child {
+  display: none;
+}
+
+#footer > div > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 0;
+}
+
+#footer > div > div:nth-child(2) > div {
+  width: min(100%, 38rem);
+}
+
+#footer > div > div:nth-child(2) > div:nth-child(2) {
+  margin-top: 0;
+}
+
+#footer .mt-auto {
+  margin-top: 2rem;
+}
+
+#footer a[href$="newsletter.html"],
+#footer a[href="https://designdeclares.com/"] {
+  display: none !important;
+}
+
+#footer nav > div:has(> a[href$="newsletter.html"]),
+#footer nav > div:has(> a[href="https://designdeclares.com/"]),
+#footer nav > div:has(> a[href^="https://www.linkedin.com/company/"]),
+#footer nav > div:not(:has(a)) {
+  display: none !important;
+}
+
+#footer nav + nav {
+  gap-y: .5rem;
+}
+
+#footer .nembo-footer-story {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+@media (min-width: 1024px) {
+  #footer > div > div:first-child {
+    position: relative;
+    min-height: 16rem;
+  }
+
+  #footer > div > div:first-child > div:nth-child(3) > div:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(50% - 1rem);
+    gap: 1rem;
+  }
+
+  #footer > div > div:first-child > div:nth-child(2) > nav:first-child {
+    grid-column: span 6 / span 6;
+  }
+
+  #footer > div > div:first-child > div:nth-child(2) > nav:nth-child(2) {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+  }
+}
+
+a[href$="contact.html"],
+button[type="submit"] {
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+}
+
+#main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]) {
+  transition: flex-basis 350ms cubic-bezier(.2, .75, .25, 1),
+              flex-grow 350ms cubic-bezier(.2, .75, .25, 1);
+}
+
+#main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]) img {
+  transition: transform 450ms cubic-bezier(.2, .75, .25, 1);
+}
+
+@media (hover: hover) and (max-width: 1279px) {
+  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]):hover {
+    flex-basis: calc(var(--slide-width) + 12%);
+  }
+}
+
+@media (hover: hover) and (min-width: 1280px) {
+  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]):hover {
+    flex-grow: 1.75;
+  }
+}
+
+@media (hover: hover) {
+  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]):hover img {
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]),
+  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]) img {
+    transition: none;
+  }
+}
+
+a[href$="contact.html"]:hover,
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .6rem 1.4rem rgb(0 0 0 / 18%);
+}
+
+a[href$="contact.html"]:active,
+button[type="submit"]:active {
+  transform: translateY(0) scale(.98);
+}
+
+.nembo-insights-inner {
+  padding-top: clamp(5rem, 9vw, 9rem);
+  padding-bottom: clamp(5rem, 8vw, 8rem);
+}
+
+.nembo-contact {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nembo-contact-inner {
+  width: min(100% - 2.5rem, 1440px);
+  margin: 0 auto;
+  padding: clamp(5rem, 8vw, 8rem) 0 clamp(4rem, 7vw, 7rem);
+}
+
+.nembo-contact h1 {
+  max-width: 15ch;
+  margin: 0 0 clamp(2.5rem, 5vw, 5rem);
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: .98;
+}
+
+.nembo-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(17rem, .65fr);
+  gap: clamp(2rem, 5vw, 6rem);
+}
+
+.nembo-contact-form {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.nembo-contact-field {
+  display: grid;
+  gap: .5rem;
+}
+
+.nembo-contact-field > label,
+.nembo-contact legend,
+.nembo-contact h2 {
+  font-weight: 600;
+}
+
+.nembo-contact input,
+.nembo-contact textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 0;
+  padding: .8rem 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+.nembo-contact input:focus,
+.nembo-contact textarea:focus {
+  border-color: currentColor;
+}
+
+.nembo-contact textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.nembo-contact fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nembo-service-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .9rem;
+}
+
+.nembo-service-option {
+  position: relative;
+}
+
+.nembo-service-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.nembo-service-option span {
+  display: block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: .65rem 1rem;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.nembo-service-option:hover span {
+  transform: translateY(-2px);
+}
+
+.nembo-service-option input:checked + span {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.nembo-service-option input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.nembo-contact-submit {
+  justify-self: start;
+  border: 0;
+  border-radius: .375rem;
+  padding: .85rem 1.35rem;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nembo-contact-status {
+  min-height: 1.5rem;
+  margin: 0;
+  font-size: .9rem;
+}
+
+.nembo-contact-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.nembo-contact-emails,
+.nembo-contact-location {
+  display: grid;
+  gap: 1rem;
+}
+
+.nembo-contact-email-row {
+  display: grid;
+  gap: .2rem;
+}
+
+.nembo-contact-email-row a {
+  width: fit-content;
+  color: inherit;
+  position: relative;
+  display: inline-block;
+  text-underline-offset: .2rem;
+  transition: color .2s ease, transform .2s ease, text-decoration-color .2s ease;
+}
+
+.nembo-contact-email-row a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -.15rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .22s ease;
+}
+
+.nembo-contact-email-row a:hover {
+  color: #f3d06f;
+  transform: translateX(.2rem);
+  text-decoration-color: transparent;
+}
+
+.nembo-contact-email-row a:hover::after {
+  transform: scaleX(1);
+}
+
+.nembo-contact-email-row a:active {
+  transform: translateX(.2rem) scale(.97);
+}
+
+.nembo-contact-email-row a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .3rem;
+  border-radius: .1rem;
+}
+
+.nembo-contact-location img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: .5rem;
+  object-fit: cover;
+}
+
+.nembo-contact-location address {
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.nembo-home-service-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
+
+.nembo-home-service-gallery a {
+  position: relative;
+  display: block;
+  height: 15rem;
+  min-height: 15rem;
+  overflow: hidden;
+  border-radius: .5rem;
+  color: #fff;
+}
+
+.nembo-home-service-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.nembo-home-service-gallery span {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  left: .75rem;
+  padding: .65rem .75rem;
+  border-radius: .375rem;
+  background: rgb(0 0 0 / 58%);
+  font-size: .8rem;
+  backdrop-filter: blur(.4rem);
+}
+
+.nembo-home-service-gallery a:hover img {
+  transform: scale(1.05);
+}
+
+.nembo-home-service-gallery:has(a:only-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nembo-home-service-gallery:has(a:only-child) a {
+  height: 15rem;
+  min-height: 15rem;
+}
+
+.nembo-portfolio,
+.nembo-case-study {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.nembo-portfolio-inner,
+.nembo-case-inner {
+  width: min(100% - 2.5rem, 1440px);
+  margin: 0 auto;
+  padding: clamp(5rem, 9vw, 9rem) 0 clamp(5rem, 8vw, 8rem);
+}
+
+.nembo-eyebrow,
+.nembo-portfolio-domain {
+  margin: 0 0 .75rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.nembo-portfolio h1,
+.nembo-case-study h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: .98;
+}
+
+.nembo-portfolio-intro,
+.nembo-case-intro {
+  max-width: 48rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  line-height: 1.45;
+}
+
+.nembo-portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: clamp(2.5rem, 5vw, 5rem) 0 2rem;
+}
+
+.nembo-portfolio-filters a {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: .65rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.nembo-portfolio-filters a:hover {
+  transform: translateY(-2px);
+}
+
+.nembo-portfolio-filters a.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.nembo-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 1rem;
+}
+
+.nembo-portfolio-card[hidden] {
+  display: none;
+}
+
+.nembo-portfolio-card {
+  animation: nembo-card-in .5s ease both;
+}
+
+.nembo-portfolio-card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nembo-portfolio-image {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: .5rem;
+  background: #333;
+}
+
+.nembo-portfolio-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.nembo-portfolio-card a:hover img {
+  transform: scale(1.04);
+}
+
+.nembo-portfolio-card h2 {
+  margin: .5rem 0 .75rem;
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.nembo-portfolio-card > a > p:last-child {
+  line-height: 1.5;
+}
+
+.nembo-case-back {
+  display: inline-block;
+  margin: 0 0 2.5rem;
+  color: inherit;
+  text-underline-offset: .25rem;
+}
+
+.nembo-case-impact {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  max-width: 60rem;
+  margin: 2.5rem 0 clamp(3rem, 6vw, 6rem);
+  padding: 1.25rem 0;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.nembo-case-impact span {
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.nembo-case-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: clamp(3rem, 7vw, 7rem);
+}
+
+.nembo-case-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: .5rem;
+}
+
+.nembo-case-gallery figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.nembo-case-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nembo-case-body {
+  max-width: 52rem;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.nembo-case-body p {
+  margin: 1.25rem 0;
+}
+
+.nembo-case-body h2 {
+  margin: 3rem 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.nembo-case-details {
+  max-width: 52rem;
+  margin: 3rem auto;
+  padding: 1.5rem 0;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 900px) {
+  .nembo-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nembo-contact-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nembo-home-service-gallery,
+  .nembo-portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nembo-home-service-gallery:has(a:only-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #footer > div > div:nth-child(2) > div {
+    width: 100%;
+  }
+
+  .nembo-contact-aside {
+    grid-template-columns: 1fr;
+  }
+
+  .nembo-home-service-gallery,
+  .nembo-portfolio-grid,
+  .nembo-case-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .nembo-home-service-gallery:has(a:only-child) {
+    grid-template-columns: 1fr;
+  }
+
+  .nembo-case-gallery figure:first-child {
+    grid-column: auto;
+  }
+
+  .nembo-case-impact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href$="contact.html"],
+  button[type="submit"],
+  #header .nembo-menu a,
+  #header .nembo-menu button,
+  .nembo-service-option span {
+    transition: none;
+  }
+
+  .nembo-contact-email-row a,
+  .nembo-contact-email-row a::after {
+    transition: none;
+  }
+
+  .nembo-home-service-gallery img,
+  .nembo-portfolio-image img {
+    transition: none;
+  }
+}
