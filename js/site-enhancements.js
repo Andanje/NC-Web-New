@@ -402,6 +402,36 @@
     setupHomepageHeroCards();
   };
 
+  const setupHomepageHeroCarousel = () => {
+    const carousel = document.querySelector("#main > section:first-child [data-lenis-prevent]");
+    if (!carousel) return;
+
+    carousel.querySelectorAll(":scope > div > a").forEach(card => {
+      if (card.dataset.carouselRevealReady === "true") return;
+      card.dataset.carouselRevealReady = "true";
+
+      const revealCard = () => {
+        if (!card.matches(":hover, :focus-visible")) return;
+        const cardBounds = card.getBoundingClientRect();
+        const carouselBounds = carousel.getBoundingClientRect();
+        const overflowRight = Math.max(0, cardBounds.right - carouselBounds.right);
+        const overflowLeft = Math.min(0, cardBounds.left - carouselBounds.left);
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        const left = Math.max(0, Math.min(maxScroll, carousel.scrollLeft + overflowRight + overflowLeft));
+        carousel.scrollTo({
+          left,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+      };
+      const scheduleReveal = () => {
+        const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 625;
+        window.setTimeout(revealCard, delay);
+      };
+      card.addEventListener("pointerenter", scheduleReveal);
+      card.addEventListener("focus", scheduleReveal);
+    });
+  };
+
   const start = () => {
     syncTheme();
     updateFavicon();
@@ -409,7 +439,11 @@
     normalize();
     updateAboutHeroImages();
     setupHomepageHeroCards();
-    const heroObserver = new MutationObserver(preserveHomepageHeroCards);
+    setupHomepageHeroCarousel();
+    const heroObserver = new MutationObserver(() => {
+      preserveHomepageHeroCards();
+      setupHomepageHeroCarousel();
+    });
     heroObserver.observe(document.body, { childList: true, subtree: true });
     setupNavigation();
     setupContactForm();

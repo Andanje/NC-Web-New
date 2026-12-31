@@ -194,36 +194,76 @@ button[type="submit"] {
   transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
 }
 
-#main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]) {
-  transition: flex-basis 350ms cubic-bezier(.2, .75, .25, 1),
-              flex-grow 350ms cubic-bezier(.2, .75, .25, 1);
+#main > section:first-child [data-lenis-prevent] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-#main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]) img {
-  transition: transform 450ms cubic-bezier(.2, .75, .25, 1);
+#main > section:first-child [data-lenis-prevent]::-webkit-scrollbar {
+  display: none;
 }
 
-@media (hover: hover) and (max-width: 1279px) {
-  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]):hover {
-    flex-basis: calc(var(--slide-width) + 12%);
-  }
+#main > section:first-child [data-lenis-prevent] > div {
+  min-width: 100%;
 }
 
-@media (hover: hover) and (min-width: 1280px) {
-  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]):hover {
-    flex-grow: 1.75;
+#main > section:first-child [data-lenis-prevent] > div > a {
+  flex: 0 0 var(--slide-width);
+  min-width: 0;
+  scroll-snap-align: start;
+  transition: flex-basis 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+#main > section:first-child [data-lenis-prevent] > div > a > div:first-child > div > div {
+  scale: 1.06;
+  transition: scale 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (min-width: 1280px) {
+  #main > section:first-child [data-lenis-prevent] > div > a {
+    flex-basis: calc((100% - 2rem) / 3);
   }
 }
 
 @media (hover: hover) {
-  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]):hover img {
-    transform: scale(1.025);
+  #main > section:first-child [data-lenis-prevent] > div > a:is(:hover, :focus-visible) {
+    flex-basis: min(40rem, 100%);
+    z-index: 2;
+  }
+
+  #main > section:first-child [data-lenis-prevent] > div > a:is(:hover, :focus-visible) > div:first-child {
+    width: 100%;
+    min-width: 0;
+    flex: 0 1 100%;
+    aspect-ratio: auto;
+  }
+
+  #main > section:first-child [data-lenis-prevent] > div > a:is(:hover, :focus-visible) img {
+    object-fit: cover;
+  }
+
+  #main > section:first-child [data-lenis-prevent] > div > a:is(:hover, :focus-visible) > div:first-child > div > div {
+    transform: none;
+    scale: 1.1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]),
-  #main > section:first-child .flex.h-60.w-full > span:has(img[alt="Nembo Consult"]) img {
+  #main > section:first-child [data-lenis-prevent] {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  #main > section:first-child [data-lenis-prevent] > div > a {
+    transition: none;
+  }
+
+  #main > section:first-child [data-lenis-prevent] > div > a > div:first-child > div > div {
     transition: none;
   }
 }
