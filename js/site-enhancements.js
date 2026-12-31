@@ -11,19 +11,37 @@
   ];
   const contactTemplate = document.querySelector("main.nembo-contact")?.outerHTML;
   const contactRecipient = "jambo@nemboconsult.co.ke";
-  const themeStorageKey = "theme";
+  // Only explicit choices are stored; without one the site follows the system setting.
+  const themeStorageKey = "nembo-theme";
   const themeValues = new Set(["light", "dark"]);
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
 
-  const saveTheme = theme => {
-    if (!themeValues.has(theme)) return;
+  const savedTheme = () => {
+    try {
+      const saved = localStorage.getItem(themeStorageKey);
+      return themeValues.has(saved) ? saved : null;
+    } catch (error) {
+      console.error("Could not load theme preference.", error);
+      return null;
+    }
+  };
+
+  const preferredTheme = () => savedTheme() ?? (systemLight.matches ? "light" : "dark");
+
+  const applyTheme = theme => {
     if (document.documentElement.dataset.theme !== theme) {
       document.documentElement.dataset.theme = theme;
     }
+  };
+
+  const saveTheme = theme => {
+    if (!themeValues.has(theme)) return;
     try {
       localStorage.setItem(themeStorageKey, theme);
     } catch (error) {
       console.error("Could not save theme preference.", error);
     }
+    applyTheme(theme);
   };
 
   const updateFavicon = () => {
@@ -37,22 +55,18 @@
   };
 
   const syncTheme = () => {
-    let theme = document.documentElement.dataset.theme;
-    try {
-      const saved = localStorage.getItem(themeStorageKey);
-      if (themeValues.has(saved)) theme = saved;
-    } catch (error) {
-      console.error("Could not load theme preference.", error);
-    }
-    document.documentElement.dataset.theme = themeValues.has(theme) ? theme : "dark";
+    applyTheme(preferredTheme());
 
     window.addEventListener("storage", event => {
-      if (event.key === themeStorageKey && themeValues.has(event.newValue)) {
-        document.documentElement.dataset.theme = event.newValue;
-      }
+      if (event.key === themeStorageKey) applyTheme(preferredTheme());
     });
+    systemLight.addEventListener("change", () => applyTheme(preferredTheme()));
 
-    const observer = new MutationObserver(() => saveTheme(document.documentElement.dataset.theme));
+    // Keeps a saved choice if the bundled theme provider reapplies the system theme.
+    const observer = new MutationObserver(() => {
+      const saved = savedTheme();
+      if (saved) applyTheme(saved);
+    });
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
