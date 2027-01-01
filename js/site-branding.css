@@ -20,6 +20,17 @@ html[data-theme="light"] #footer img[alt="Nembo Consult logo"] {
   filter: invert(1);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  #footer img[alt="Nembo Consult logo"] {
+    transform-origin: center;
+    transition: transform 500ms ease;
+  }
+
+  #footer img[alt="Nembo Consult logo"]:hover {
+    transform: scale(1.02) translateY(-2px);
+  }
+}
+
 #header [data-react-aria-top-layer] {
   position: fixed !important;
   width: min(19rem, calc(100vw - 2rem));
